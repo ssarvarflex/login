@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensorika — Kirish</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0d1117;
+            --accent: #5b3ef5;
+            --accent2: #7b5ef8;
+            --red: #e8334a;
+            --white: #f0f4ff;
+            --muted: #8b92a5;
+            --card-bg: #1a2035;
+            --border: rgba(255, 255, 255, 0.07);
+            --glow: rgba(91, 62, 245, 0.35);
+        }
+
+        body {
+            background: var(--navy);
+            font-family: 'Nunito', sans-serif;
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background glow */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 500px;
+            background: radial-gradient(ellipse, rgba(91, 62, 245, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(232, 51, 74, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Big BG text */
+        .bg-text {
+            position: fixed;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 14rem;
+            color: rgba(255, 255, 255, 0.02);
+            letter-spacing: -8px;
+            user-select: none;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        /* Card */
+        .signin-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem 2.2rem;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(91, 62, 245, 0.12);
+            animation: slideUp 0.4s ease both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-logo {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .card-logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 8px 24px var(--glow);
+        }
+
+        .card-logo-icon svg {
+            color: #fff;
+        }
+
+        .card-logo h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .card-logo p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.45rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--white);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .form-input::placeholder {
+            color: #4a5166;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+            background: rgba(91, 62, 245, 0.06);
+            box-shadow: 0 0 0 3px rgba(91, 62, 245, 0.18);
+        }
+
+        .form-input.error {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(232, 51, 74, 0.18);
+        }
+
+        .error-msg {
+            display: none;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-top: 0.4rem;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.85rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 24px var(--glow);
+            transition: transform 0.15s, box-shadow 0.15s;
+            margin-top: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(91, 62, 245, 0.5);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--white);
+        }
+
+        .back-link span {
+            color: var(--accent2);
+        }
+
+        /* shake animation for wrong password */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-6px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-text">AI</div>
+
+    <div class="signin-card" id="signinCard">
+        <div class="card-logo">
+            <div class="card-logo-icon">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </div>
+            <h2>Akkauntga kirish</h2>
+            <p>Sensorika Academy platformasi</p>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="username">Foydalanuvchi nomi</label>
+            <input class="form-input" type="text" id="username" placeholder="username kiriting" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="password">Parol</label>
+            <input class="form-input" type="password" id="password" placeholder="parol kiriting">
+            <div class="error-msg" id="errorMsg">❌ Username yoki parol noto'g'ri!</div>
+        </div>
+
+        <button class="btn-submit" id="sendBtn">Kirish →</button>
+        <a href="index.html" class="back-link">← <span>Sensorika</span> ga qaytish</a>
+    </div>
+
+    <script>
+        // ===== USERS DB =====
+        const Users = [
+            { id: 1, username: "admin", password: "admin", role: "admin" },
+        ];
+
+        // ===== AGAR ALLAQACHON KIRGAN BO'LSA =====
+        if (localStorage.getItem("username") && localStorage.getItem("password")) {
+            window.location.href = "index.html";
+        }
+
+        // ===== LOGIN LOGIC =====
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector("#sendBtn").addEventListener("click", (e) => {
+                const usernameVal = document.querySelector("#username").value.trim();
+                const passwordVal = document.querySelector("#password").value.trim();
+                const errorMsg = document.getElementById("errorMsg");
+                const card = document.getElementById("signinCard");
+                const inputU = document.getElementById("username");
+                const inputP = document.getElementById("password");
+
+                // reset
+                errorMsg.classList.remove("show");
+                inputU.classList.remove("error");
+                inputP.classList.remove("error");
+
+                let found = false;
+                Users.forEach(u => {
+                    if (usernameVal === u.username && passwordVal === u.password) {
+                        found = true;
+                        console.log("Akkauntga kirildi");
+                        localStorage.setItem("username", usernameVal);
+                        localStorage.setItem("password", passwordVal);
+                        localStorage.setItem("role", u.role);
+                        window.location.href = "index.html";
+                    }
+                });
+
+                if (!found) {
+                    errorMsg.classList.add("show");
+                    inputU.classList.add("error");
+                    inputP.classList.add("error");
+                    card.classList.add("shake");
+                    setTimeout(() => card.classList.remove("shake"), 400);
+                }
+            });
+
+            // Enter tugmasi bilan ham kirish
+            document.getElementById("password").addEventListener("keydown", e => {
+                if (e.key === "Enter") document.getElementById("sendBtn").click();
+            });
+            document.getElementById("username").addEventListener("keydown", e => {
+                if (e.key === "Enter") document.getElementById("password").focus();
+            });
+        });
+    </script>
+</body>
+
+</html>
